@@ -72,7 +72,7 @@ class ShopController extends Controller
         $this->authorize(PolicyAbilityEnum::view, $shop);
 
         $shop = $this->repository
-            ->with(['company', 'createdBy'])
+            ->with(['company', 'products'])
             ->setTransformer(ShopShowTransformer::class)
             ->parserResult($shop);
 
@@ -95,7 +95,7 @@ class ShopController extends Controller
         $user = $request->user() ?? throw new BadRequestException('User not found');
 
         $companies = $this->repository
-            ->with(['company', 'createdBy', 'products'])
+            ->with(['products'])
             ->pushCriteria(new OwnedResourcesCriteria($user))
             ->setTransformer(ShopIndexTransformer::class)
             ->paginate();

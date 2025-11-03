@@ -4,7 +4,6 @@ namespace App\Transformers\Shop;
 
 use App\Models\Company;
 use App\Models\Shop;
-use App\Models\User;
 use App\Transformers\Transformer;
 use League\Fractal\Resource\Item;
 
@@ -15,7 +14,6 @@ class ShopShowTransformer extends Transformer
      */
     protected array $defaultIncludes = [
         'company',
-        'createdBy',
     ];
 
     /**
@@ -27,29 +25,12 @@ class ShopShowTransformer extends Transformer
      */
     public function transform($shop): array
     {
-        return $shop->only([
-            'id',
+        return \array_merge($shop->only([
             'name',
-            'email',
-            'flag',
             'opening_hours',
-            'email',
+        ]), [
+            'products_count' => $shop->products()->count(),
         ]);
-    }
-
-    /**
-     * @param Shop $shop
-     *
-     * @return Item
-     */
-    public function includeCreatedBy(Shop $shop): Item
-    {
-        return $this->item($shop->createdBy, fn (User $user) => $user->only([
-            'id',
-            'first_name',
-            'last_name',
-            'email',
-        ]));
     }
 
     /**
@@ -60,10 +41,7 @@ class ShopShowTransformer extends Transformer
     public function includeCompany(Shop $shop): Item
     {
         return $this->item($shop->company, fn (Company $company) => $company->only([
-            'id',
             'name',
-            'email',
-            'phone',
             'address',
         ]));
     }

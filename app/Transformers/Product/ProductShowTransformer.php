@@ -3,17 +3,17 @@
 namespace App\Transformers\Product;
 
 use App\Models\Product;
-use App\Models\User;
 use App\Transformers\Transformer;
-use League\Fractal\Resource\Item;
 
 class ProductShowTransformer extends Transformer
 {
     /**
+     * Available includes.
+     *
      * @var array<int,string>
      */
     protected array $defaultIncludes = [
-        'createdBy',
+        'shops',
     ];
 
     /**
@@ -26,24 +26,27 @@ class ProductShowTransformer extends Transformer
     public function transform($product): array
     {
         return $product->only([
-            'id',
             'name',
             'sku',
         ]);
     }
 
     /**
+     * Include shops.
+     *
      * @param Product $product
      *
-     * @return Item
+     * @return \League\Fractal\Resource\Collection
      */
-    public function includeCreatedBy(Product $product): Item
+    public function includeShops(Product $product)
     {
-        return $this->item($product->createdBy, fn (User $user) => $user->only([
-            'id',
-            'first_name',
-            'last_name',
-            'email',
-        ]));
+        return $this->collection($product->shops, function ($shop) {
+            return [
+                'shop_id' => $shop->id,
+                'shop_name' => $shop->name,
+                'price' => $shop->pivot->price ?? null,
+                'quantity' => $shop->pivot->quantity ?? null,
+            ];
+        });
     }
 }

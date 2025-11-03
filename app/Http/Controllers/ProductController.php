@@ -77,7 +77,7 @@ class ProductController extends Controller
         $this->authorize(PolicyAbilityEnum::view, $product);
 
         $product = $this->repository
-            ->with(['createdBy'])
+            ->with(['shops'])
             ->setTransformer(ProductShowTransformer::class)
             ->parserResult($product);
 
