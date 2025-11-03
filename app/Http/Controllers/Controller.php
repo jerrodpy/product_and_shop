@@ -8,6 +8,8 @@ use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller as BaseController;
+use Illuminate\Support\Collection;
+use League\Fractal\TransformerAbstract;
 
 abstract class Controller extends BaseController
 {
@@ -85,5 +87,46 @@ abstract class Controller extends BaseController
     protected function responseForbidden(): JsonResponse
     {
         return $this->responseData(code: Response::HTTP_FORBIDDEN);
+    }
+
+    /**
+     * @template TKey of array-key
+     * @template TValue
+     *
+     * @param Collection<TKey, TValue> $collection
+     * @param class-string<TransformerAbstract> $transformerClass
+     *
+     * @return array<string, mixed>
+     */
+    protected function transformCollection(Collection $collection, string $transformerClass): array
+    {
+        $fractal = new \League\Fractal\Manager;
+        $transformer = new $transformerClass;
+        $resource = new \League\Fractal\Resource\Collection($collection, $transformer);
+
+        /** @var array<string, mixed> $result */
+        $result = $fractal->createData($resource)->toArray();
+
+        return $result;
+    }
+
+    /**
+     * @template TValue
+     *
+     * @param TValue $item
+     * @param class-string<TransformerAbstract> $transformerClass
+     *
+     * @return array<string, mixed>
+     */
+    protected function transformItem($item, string $transformerClass): array
+    {
+        $fractal = new \League\Fractal\Manager;
+        $transformer = new $transformerClass;
+        $resource = new \League\Fractal\Resource\Item($item, $transformer);
+
+        /** @var array<string, mixed> $result */
+        $result = $fractal->createData($resource)->toArray();
+
+        return $result;
     }
 }

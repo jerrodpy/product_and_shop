@@ -118,4 +118,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Company::class);
     }
+
+    /**
+     * @return HasMany<Shop,$this>
+     */
+    public function shop(): HasMany
+    {
+        return $this->hasMany(Shop::class);
+    }
 }

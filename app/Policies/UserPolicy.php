@@ -99,7 +99,7 @@ class UserPolicy
 
     /**
      * @param User $user
-     * @param User $user
+     * @param User $model
      *
      * @return bool
      */
