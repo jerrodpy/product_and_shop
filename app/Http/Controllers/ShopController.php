@@ -16,7 +16,6 @@ use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Prettus\Repository\Exceptions\RepositoryException;
-use Prettus\Validator\Exceptions\ValidatorException;
 use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 
 class ShopController extends Controller
@@ -35,12 +34,11 @@ class ShopController extends Controller
      * @return JsonResponse
      *
      * @throws BindingResolutionException
-     * @throws ValidatorException
      */
     public function store(ShopStoreRequest $request): JsonResponse
     {
         $this->authorize(PolicyAbilityEnum::create, Shop::class);
-        $this->repository->create($request->validated());
+        $this->shopService->createShop($request);
 
         return $this->responseNoContent();
     }
@@ -52,12 +50,11 @@ class ShopController extends Controller
      * @return JsonResponse
      *
      * @throws BindingResolutionException
-     * @throws ValidatorException
      */
     public function update(ShopUpdateRequest $request, Shop $shop): JsonResponse
     {
         $this->authorize(PolicyAbilityEnum::update, $shop);
-        $this->repository->update($request->validated(), $shop->id);
+        $this->shopService->updateShop($request, $shop);
 
         return $this->responseNoContent();
     }

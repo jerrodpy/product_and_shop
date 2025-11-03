@@ -14,9 +14,11 @@ class ShopUpdateRequest extends Request
      */
     public function rules(): array
     {
+        $currentUser = $this->user();
+
         return [
             'name' => [
-                'nullable',
+                'required',
                 'string',
                 'max:255',
                 Rule::unique('shops')->ignore($this->shop),
@@ -51,7 +53,7 @@ class ShopUpdateRequest extends Request
                 'after:opening_hours.*.'.OpeningHours::from,
             ],
             'company_id' => [
-                'nullable',
+                Rule::requiredIf($currentUser && $currentUser->isAdmin()),
                 'integer',
                 'exists:companies,id',
             ],

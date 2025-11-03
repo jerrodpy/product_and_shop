@@ -14,6 +14,8 @@ class ShopStoreRequest extends Request
      */
     public function rules(): array
     {
+        $currentUser = $this->user();
+
         return [
             'name' => [
                 'required',
@@ -51,7 +53,7 @@ class ShopStoreRequest extends Request
                 'after:opening_hours.*.'.OpeningHours::from,
             ],
             'company_id' => [
-                'required',
+                Rule::requiredIf($currentUser && $currentUser->isAdmin()),
                 'integer',
                 'exists:companies,id',
             ],
