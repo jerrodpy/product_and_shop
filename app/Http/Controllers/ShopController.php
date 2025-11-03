@@ -95,7 +95,7 @@ class ShopController extends Controller
         $user = $request->user() ?? throw new BadRequestException('User not found');
 
         $companies = $this->repository
-            ->with(['products'])
+            ->withCount(['products'])
             ->pushCriteria(new OwnedResourcesCriteria($user))
             ->setTransformer(ShopIndexTransformer::class)
             ->paginate();

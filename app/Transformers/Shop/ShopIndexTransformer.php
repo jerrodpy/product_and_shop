@@ -20,7 +20,7 @@ class ShopIndexTransformer extends Transformer
             'name',
             'opening_hours',
         ]), [
-            'products_count' => $shop->products()->count(),
+            'products_count' => $shop->products_count,
         ]);
     }
 }
