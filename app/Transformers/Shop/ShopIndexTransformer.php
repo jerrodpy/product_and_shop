@@ -16,10 +16,9 @@ class ShopIndexTransformer extends Transformer
      */
     public function transform($shop): array
     {
-        return \array_merge($shop->only([
+        return $shop->only([
             'name',
             'opening_hours',
-        ]), [
             'products_count' => $shop->products_count,
         ]);
     }

@@ -27,11 +27,11 @@ class ProductFilterCriteria implements CriteriaInterface
     {
         $model = $model->with('shops');
 
-        if (! empty($this->filters['name'])) {
+        if (isset($this->filters['name'])) {
             $model = $model->where('name', 'like', '%'.$this->filters['name'].'%');
         }
 
-        if (! empty($this->filters['price_from']) || ! empty($this->filters['price_to'])) {
+        if (isset($this->filters['price_from']) || isset($this->filters['price_to'])) {
             $priceMin = $this->filters['price_from'] ?? null;
             $priceMax = $this->filters['price_to'] ?? null;
 

@@ -31,7 +31,7 @@ class ProductOfShopsTransformer extends Transformer
             'id',
             'name',
             'email',
-            'flag',
+            'active_flag',
             'opening_hours',
             'email',
         ]);

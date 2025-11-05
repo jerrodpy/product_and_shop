@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->string('name')->unique();
             $table->string('email')->nullable();
             $table->foreignId('company_id')->constrained('companies');
-            $table->boolean('flag')->default(true);
+            $table->boolean('active_flag')->default(true);
             $table->json('opening_hours');
             $table->foreignId('created_by')->constrained('users');
             $table->timestamps();

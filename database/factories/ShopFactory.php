@@ -21,7 +21,7 @@ class ShopFactory extends Factory
         return [
             'name' => \fake()->unique()->company(),
             'email' => \fake()->safeEmail(),
-            'flag' => \fake()->boolean,
+            'active_flag' => \fake()->boolean,
             'opening_hours' => $this->generateOpeningHours(),
         ];
     }

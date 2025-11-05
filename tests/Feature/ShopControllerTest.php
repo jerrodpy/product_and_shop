@@ -97,7 +97,7 @@ class ShopControllerTest extends TestCase
         $updatedData = [
             'name' => 'Updated Shop Name',
             'email' => \fake()->unique()->safeEmail(),
-            'flag' => true,
+            'active_flag' => true,
             'company_id' => $user->companies()->firstOrFail()->id,
             'opening_hours' => $this->generateOpeningHours(),
         ];

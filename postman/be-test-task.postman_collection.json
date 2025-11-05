@@ -612,7 +612,7 @@
 									"type": "text"
 								},
 								{
-									"key": "flag",
+									"key": "active_flag",
 									"value": "1",
 									"type": "text"
 								},
@@ -708,7 +708,7 @@
 									"type": "text"
 								},
 								{
-									"key": "flag",
+									"key": "active_flag",
 									"value": "1",
 									"type": "text"
 								},

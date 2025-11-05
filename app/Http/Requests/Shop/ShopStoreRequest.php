@@ -28,7 +28,7 @@ class ShopStoreRequest extends Request
                 'email',
                 'max:255',
             ],
-            'flag' => [
+            'active_flag' => [
                 'nullable',
                 'boolean',
             ],

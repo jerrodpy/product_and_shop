@@ -20,6 +20,9 @@ class ProductsInShopTransformer extends TransformerAbstract
             'id' => $product->id,
             'name' => $product->name,
             'sku' => $product->sku,
+            'price' => null,
+            'quantity' => null,
+            'availability' => null,
         ];
 
         if ($product->pivot) {

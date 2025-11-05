@@ -22,7 +22,7 @@ class Shop extends Model
     protected $fillable = [
         'name',
         'email',
-        'flag',
+        'active_flag',
         'company_id',
         'opening_hours',
         'created_by',
